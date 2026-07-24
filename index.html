@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>حجز المستر محمود حسن</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<img src="mahmoud.jpg" class="teacher-img">
+
+
+<h1>المستر محمود حسن</h1>
+
+<h2>📚 الدراسات الاجتماعية</h2>
+
+
+<p class="desc">
+الحجز متاح الآن للصفوف من أولى إعدادي حتى ثالثة إعدادي
+</p>
+
+
+
+<div class="info">
+
+<p>📍 أشكر - فاقوس</p>
+
+<p>📞 01041958528</p>
+
+<p>📞 01552191667</p>
+
+</div>
+
+
+
+<button id="startBtn" onclick="showForm()">
+ابدأ الحجز الآن
+</button>
+
+
+
+
+
+<div id="formBox">
+
+
+<h3>📝 بيانات الحجز</h3>
+
+
+
+<div class="choose-title">
+اختر مكان الحجز
+</div>
+
+
+<div class="options">
+
+
+<label class="option-box">
+
+<input type="radio" name="location" value="أشكر">
+
+<span>📍 أشكر</span>
+
+</label>
+
+
+
+<label class="option-box">
+
+<input type="radio" name="location" value="فاقوس">
+
+<span>📍 فاقوس</span>
+
+</label>
+
+
+</div>
+
+
+
+
+<input id="name" placeholder="✍️ اسم الطالب">
+
+
+<input id="phone" placeholder="📱 رقم الهاتف">
+
+
+
+
+
+<div class="choose-title">
+اختر الصف الدراسي
+</div>
+
+
+
+<div class="options">
+
+
+<label class="option-box class-option">
+
+<input type="radio" name="class" value="أولى إعدادي">
+
+<span>أولى إعدادي</span>
+
+</label>
+
+
+
+<label class="option-box class-option">
+
+<input type="radio" name="class" value="ثانية إعدادي">
+
+<span>ثانية إعدادي</span>
+
+</label>
+
+
+
+<label class="option-box class-option">
+
+<input type="radio" name="class" value="ثالثة إعدادي">
+
+<span>ثالثة إعدادي</span>
+
+</label>
+
+
+</div>
+
+
+
+
+
+<button onclick="sendData()">
+
+تأكيد الحجز
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+
+<div id="successBox" style="display:none;">
+
+
+<h2>
+✅ تم الحجز بنجاح
+</h2>
+
+
+<p>
+سيتم التواصل معك قريباً
+</p>
+
+
+<hr>
+
+
+
+<div class="design-box">
+
+
+<h3>
+Al-Esawy Design
+</h3>
+
+
+<p>
+خليك مميز... وسيب الباقي علينا.<br>
+
+تصميمات احترافية • طباعة عالية الجودة • تنفيذ سريع بأسعار تنافسية.
+
+</p>
+
+
+<p>
+طباعة على التيشيرتات • المجات • الميداليات • التابلوهات • الدروع
+</p>
+
+
+<p>
+للتواصل<br>
+📞 01007801549
+</p>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<script>
+
+
+document.getElementById("formBox").style.display="none";
+
+
+
+function showForm(){
+
+document.getElementById("formBox").style.display="block";
+
+document.getElementById("startBtn").style.display="none";
+
+}
+
+
+
+
+
+
+function sendData(){
+
+
+
+let name =
+document.getElementById("name").value;
+
+
+
+let phone =
+document.getElementById("phone").value;
+
+
+
+let location =
+document.querySelector('input[name="location"]:checked').value;
+
+
+
+let className =
+document.querySelector('input[name="class"]:checked').value;
+
+
+
+
+
+
+fetch("https://script.google.com/macros/s/AKfycbyzISopoBF9pJgFBRM8fSKRGOjiYVJgy9lvxCnXt8-TfkJFQ74LF0BQQDnnhHFQXAO0/exec",
+{
+
+
+method:"POST",
+
+
+body:JSON.stringify({
+
+name:name,
+
+phone:phone,
+
+class:className,
+
+location:location
+
+})
+
+
+})
+
+
+
+.then(()=>{
+
+
+document.getElementById("formBox").style.display="none";
+
+
+document.getElementById("successBox").style.display="block";
+
+
+});
+
+
+
+}
+
+
+
+</script>
+
+
+
+</body>
+
+</html>
